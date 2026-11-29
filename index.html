@@ -3,17 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f3ff">
-  <meta name="description" content="Kết nối với mình trên TikTok, Instagram, Facebook và Zalo.">
-  <title>BIO | Kết nối với mình</title>
+  <meta name="theme-color" content="#08112d">
+  <title>Danh Nghia | Bio</title>
   <style>
     :root {
-      color-scheme: light;
+      color-scheme: dark;
       font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      font-synthesis: none;
-      text-rendering: optimizeLegibility;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
     }
 
     * {
@@ -27,244 +22,483 @@
       min-height: 100svh;
       margin: 0;
       display: grid;
-      place-items: center;
-      padding: 28px 18px;
-      color: #28243a;
-      background: #f7f3ff;
+      place-items: start center;
+      padding: 70px 18px 48px;
+      color: #eef3ff;
+      background: #08112d;
     }
 
     body::before {
       position: fixed;
       z-index: -1;
-      inset: -20%;
-      content: "";
-      background:
-        radial-gradient(ellipse at 20% 25%, #ffe2e9 0, transparent 34%),
-        radial-gradient(ellipse at 78% 72%, #dcd8ff 0, transparent 38%),
-        radial-gradient(ellipse at 78% 18%, #f4dcff 0, transparent 30%);
-      animation: background-drift 18s ease-in-out infinite alternate;
-      will-change: transform;
-    }
-
-    body::after {
-      position: fixed;
-      z-index: -1;
-      inset: 0;
+      inset: -8px;
       content: "";
       pointer-events: none;
-      opacity: 0.28;
-      background-image: radial-gradient(#8f7bb8 0.7px, transparent 0.7px);
-      background-size: 24px 24px;
-      mask-image: linear-gradient(135deg, black, transparent 72%);
+      background:
+        linear-gradient(rgb(7 15 38 / 42%), rgb(7 15 38 / 54%)),
+        url("icon/background.png") center / cover no-repeat;
+      filter: blur(1.5px);
+      opacity: 0.88;
     }
 
-    @keyframes background-drift {
+    @keyframes card-appear {
       from {
-        transform: translate3d(-2%, -1%, 0) scale(1);
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
       }
       to {
-        transform: translate3d(2%, 1%, 0) scale(1.08);
+        opacity: 1;
+        transform: translateY(0) scale(1);
       }
+    }
+
+    @keyframes modal-appear {
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     .bio-card {
-      position: relative;
+      width: min(100%, 760px);
+      margin-top: 0;
+      padding: 0 0 30px;
       overflow: hidden;
-      width: min(100%, 480px);
-      padding: 48px 36px 32px;
-      text-align: center;
-      background: rgb(255 255 255 / 76%);
-      border: 1px solid rgb(255 255 255 / 92%);
-      border-radius: 32px;
-      box-shadow:
-        0 32px 80px rgb(67 47 108 / 15%),
-        0 4px 14px rgb(67 47 108 / 5%),
-        inset 0 1px 0 rgb(255 255 255 / 95%);
-      backdrop-filter: blur(20px);
+      background: rgb(20 36 78 / 78%);
+      border: 1px solid rgb(139 162 226 / 12%);
+      border-radius: 12px;
+      box-shadow: 0 24px 70px rgb(0 0 0 / 30%);
+      animation: card-appear 650ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+      transition: transform 240ms ease, box-shadow 240ms ease;
     }
 
-    .bio-card::before {
-      position: absolute;
-      top: 0;
-      left: 14%;
-      width: 72%;
-      height: 3px;
-      content: "";
-      background: linear-gradient(90deg, transparent, #ff91ad, #947bff, transparent);
-      border-radius: 0 0 4px 4px;
+    .cover {
+      width: 100%;
+      height: 210px;
+      display: block;
+      object-fit: cover;
+      object-position: 50% 38%;
+      transition: transform 500ms ease;
+    }
+
+    @media (hover: hover) {
+      .bio-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 32px 85px rgb(0 0 0 / 38%), 0 0 34px rgb(93 111 255 / 12%);
+      }
+
+      .bio-card:hover .cover {
+        transform: scale(1.025);
+      }
+
+      .tab:hover {
+        transform: translateY(-2px);
+        background: #121d43;
+        box-shadow: 0 8px 20px rgb(0 0 0 / 22%);
+      }
+
+      .social-link:hover {
+        background: rgb(105 81 178 / 12%);
+      }
+    }
+
+    .profile-details {
+      position: relative;
+      padding: 0 34px;
     }
 
     .avatar {
-      position: relative;
-      width: 112px;
-      height: 112px;
-      display: grid;
-      place-items: center;
-      margin: 0 auto 23px;
-      color: white;
-      font-size: 42px;
-      font-weight: 800;
+      width: 140px;
+      height: 140px;
+      display: block;
+      margin: -66px 0 18px;
       object-fit: cover;
-      background: linear-gradient(145deg, #ff829d 8%, #bc78e8 55%, #7f7aff);
-      border: 5px solid rgb(255 255 255 / 94%);
+      object-position: 50% 35%;
+      background: #ece7e6;
+      border: 5px solid #14244e;
       border-radius: 50%;
-      box-shadow:
-        0 0 0 5px rgb(151 121 231 / 12%),
-        0 12px 28px rgb(137 105 221 / 28%);
+      box-shadow: 0 12px 32px rgb(0 0 0 / 36%), 0 0 0 4px rgb(141 111 255 / 18%);
     }
 
     h1 {
-      margin: 0;
-      color: #29243b;
-      font-size: clamp(28px, 7vw, 34px);
-      font-weight: 760;
-      letter-spacing: -0.9px;
+      margin: 0 0 10px;
+      color: #f7f8ff;
+      font-size: 30px;
+      line-height: 1.2;
+      font-weight: 800;
+      text-align: left;
     }
 
-    .bio {
-      margin: 12px 0 32px;
-      color: #777287;
-      font-size: 17px;
-      line-height: 1.65;
+    .social-icons {
+      height: 26px;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 24px;
+      color: #b8c3db;
+      font-size: 16px;
+    }
+
+    .social-icons a {
+      color: #b8c3db;
+      text-decoration: none;
+    }
+
+    .social-icons img {
+      width: 20px;
+      height: 20px;
+      display: block;
+      object-fit: contain;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 0;
+    }
+
+    .tab {
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #c766ff;
+      font-size: 16px;
+      font-weight: 800;
+      text-decoration: none;
+      background: rgb(7 12 36 / 72%);
+      border: 0;
+      border-radius: 8px;
+      transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+    }
+
+    .tab:first-child {
+      color: #c766ff;
+    }
+
+    .tab:last-child {
+      color: #4e91ff;
     }
 
     .links {
-      display: grid;
-      gap: 15px;
+      width: calc(100% - 68px);
+      margin: 22px auto 0;
+      padding: 22px 30px 22px;
+      text-align: left;
+      background: rgb(8 17 45 / 54%);
+      border-radius: 9px;
+    }
+
+    .support-qr {
+      width: min(100%, 360px);
+      height: auto;
+      max-height: min(540px, calc(100dvh - 230px));
+      display: block;
+      margin: 0 auto;
+      object-fit: contain;
+      background: white;
+      border-radius: 10px;
+    }
+
+    .support-dialog {
+      max-height: calc(100dvh - 32px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .support-dialog .share-content {
+      min-height: 0;
+      max-height: calc(100dvh - 150px);
+      overflow: hidden;
+      justify-content: center;
+    }
+
+    .links h2 {
+      margin: 0 0 18px;
+      color: #f3f6ff;
+      font-size: 18px;
+      font-weight: 800;
+      text-align: center;
     }
 
     .social-link {
-      min-height: 70px;
-      display: flex;
+      min-height: 58px;
+      display: grid;
+      grid-template-columns: 26px 1fr;
       align-items: center;
-      gap: 17px;
-      padding: 13px 19px;
-      color: #302d3d;
-      font-size: 17px;
-      font-weight: 680;
-      text-align: left;
+      column-gap: 14px;
+      color: #f0f4ff;
+      font-size: 16px;
+      line-height: 1.35;
       text-decoration: none;
-      background: rgb(255 255 255 / 88%);
-      border: 1px solid rgb(231 227 240 / 90%);
-      border-radius: 18px;
-      box-shadow: 0 3px 8px rgb(49 38 82 / 3%);
-      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background 180ms ease;
     }
 
-    .social-link:hover {
-      transform: translateY(-3px);
-      border-color: #d7cafa;
-      background: white;
-      box-shadow: 0 12px 24px rgb(68 52 111 / 10%);
+    .social-link strong {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 16px;
     }
 
-    .social-link:active {
-      transform: translateY(-1px) scale(0.99);
-    }
-
-    .social-link:nth-child(1):hover { border-color: #bcb7c8; }
-    .social-link:nth-child(2):hover { border-color: #f1b7d4; }
-    .social-link:nth-child(3):hover { border-color: #a9ccff; }
-    .social-link:nth-child(4):hover { border-color: #a9d4ff; }
-
-    .social-link > span:nth-child(2) {
-      letter-spacing: 0.1px;
-    }
-
-    .social-link:focus-visible {
-      outline: 3px solid #8b72e8;
-      outline-offset: 3px;
+    .handle {
+      color: #b65eff;
+      font-size: 14px;
+      font-weight: 600;
     }
 
     .icon {
-      width: 42px;
-      height: 42px;
-      flex: 0 0 42px;
+      width: 24px;
+      height: 24px;
+      display: block;
+      object-fit: contain;
+    }
+
+    .share-modal[hidden] {
+      display: none;
+    }
+
+    .share-modal {
+      position: fixed;
+      z-index: 20;
+      inset: 0;
       display: grid;
       place-items: center;
-      color: white;
-      font-size: 18px;
-      font-weight: 750;
-      border-radius: 12px;
-      box-shadow: inset 0 1px 1px rgb(255 255 255 / 24%);
+      padding: 16px;
+      background: rgb(5 9 25 / 78%);
     }
 
-    .tiktok { background: #171717; }
-    .instagram { background: linear-gradient(140deg, #ffd776, #ff665f 48%, #bd48b8 78%, #6558d9); }
-    .facebook { background: #1877f2; font-family: Arial, sans-serif; font-size: 26px; }
-    .zalo { background: #087ff5; font-size: 12px; letter-spacing: -0.6px; }
-
-    .arrow {
-      margin-left: auto;
-      color: #aaa5b7;
-      font-size: 20px;
-      font-weight: 400;
+    .share-dialog {
+      width: min(100%, 560px);
+      overflow: hidden;
+      background: #172342;
+      border: 1px solid rgb(167 183 230 / 12%);
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgb(0 0 0 / 42%);
+      animation: modal-appear 120ms ease-out both;
     }
 
-    .payment {
-      margin-top: 28px;
-      padding: 22px 18px 20px;
-      background: rgb(255 255 255 / 58%);
-      border: 1px solid rgb(231 227 240 / 90%);
-      border-radius: 22px;
+    .share-header {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
     }
 
-    .payment h2 {
+    .share-header h2 {
       margin: 0;
-      color: #302b42;
+      color: #f5f7ff;
       font-size: 19px;
-      font-weight: 730;
-      letter-spacing: -0.3px;
+      font-weight: 800;
     }
 
-    .payment-note {
-      margin: 6px 0 16px;
-      color: #777287;
-      font-size: 14px;
-      line-height: 1.5;
+    .share-close {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      color: #f5f7ff;
+      font-size: 30px;
+      line-height: 1;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
     }
 
-    .qr-image {
+    .share-content {
+      min-height: 370px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 0 24px 24px;
+      padding: 28px 16px;
+      background:
+        linear-gradient(rgb(10 17 42 / 72%), rgb(10 17 42 / 84%)),
+        url("icon/background.png") center 48% / cover;
+      border-radius: 8px;
+    }
+
+    .qr-card {
+      width: min(100%, 200px);
+      overflow: hidden;
+      color: #111827;
+      text-align: center;
+      background: #f1f1f1;
+      border-radius: 8px;
+    }
+
+    .qr-preview {
+      width: 200px;
+      height: 200px;
       display: block;
-      width: min(100%, 250px);
-      height: auto;
-      margin: 0 auto;
-      padding: 10px;
+      object-fit: contain;
       background: white;
-      border: 1px solid #efedf4;
-      border-radius: 18px;
-      box-shadow: 0 8px 22px rgb(49 38 82 / 8%);
     }
 
-    footer {
-      margin-top: 30px;
-      color: #a19caf;
+    .qr-preview[hidden],
+    .qr-placeholder[hidden] {
+      display: none;
+    }
+
+    .qr-placeholder {
+      width: 200px;
+      height: 200px;
+      display: grid;
+      place-content: center;
+      gap: 8px;
+      padding: 18px;
+      color: #475569;
+      font-size: 14px;
+      background:
+        linear-gradient(45deg, #f8fafc 25%, transparent 25%),
+        linear-gradient(-45deg, #f8fafc 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #f8fafc 75%),
+        linear-gradient(-45deg, transparent 75%, #f8fafc 75%),
+        #e9edf4;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      background-size: 16px 16px;
+    }
+
+    .qr-placeholder code {
+      color: #7c3aed;
       font-size: 13px;
-      letter-spacing: 0.15px;
     }
 
-    @media (max-width: 360px) {
+    .qr-download {
+      min-height: 40px;
+      display: grid;
+      place-items: center;
+      color: #111827;
+      font-size: 14px;
+      text-decoration: none;
+      background: #f1f1f1;
+      transition: background 160ms ease;
+    }
+
+    .qr-download:not([aria-disabled="true"]):hover {
+      background: #e2e8f0;
+    }
+
+    .qr-download[aria-disabled="true"] {
+      color: #737b89;
+      cursor: not-allowed;
+    }
+
+    .copy-link-button {
+      min-height: 34px;
+      padding: 0 16px;
+      color: #e8eaff;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      background: rgb(17 28 57 / 88%);
+      border: 1px solid rgb(172 151 255 / 55%);
+      border-radius: 18px;
+      cursor: pointer;
+      transition: background 160ms ease, transform 160ms ease;
+    }
+
+    .copy-link-button:hover {
+      transform: translateY(-1px);
+      background: #25365f;
+    }
+
+    .copy-status {
+      min-height: 16px;
+      color: #d3d9ed;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .tab-button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .share-close:focus-visible,
+    .qr-download:focus-visible,
+    .copy-link-button:focus-visible,
+    .tab-button:focus-visible {
+      outline: 3px solid #9a7cff;
+      outline-offset: 3px;
+    }
+
+    .share-open {
+      overflow: hidden;
+    }
+
+    @media (max-width: 600px) {
       .bio-card {
-        padding: 38px 20px 25px;
-        border-radius: 26px;
+        width: 100%;
       }
 
-      .social-link {
-        min-height: 62px;
+      .cover {
+        height: 160px;
+      }
+
+      .profile-details {
+        padding: 0 20px;
       }
 
       .avatar {
-        width: 100px;
-        height: 100px;
+        width: 104px;
+        height: 104px;
+        margin-top: -50px;
+      }
+
+      h1 {
+        font-size: 25px;
+      }
+
+      .links {
+        width: calc(100% - 40px);
+        padding: 18px;
+      }
+
+      .links h2 {
+        font-size: 16px;
+      }
+
+      .social-link {
+        min-height: 52px;
+        grid-template-columns: 24px 1fr;
+        column-gap: 12px;
+        font-size: 14px;
+      }
+
+      .social-link strong {
+        margin-bottom: 2px;
+        font-size: 14px;
+      }
+
+      .handle {
+        font-size: 13px;
+      }
+
+      .icon {
+        width: 22px;
+        height: 22px;
+      }
+
+      .share-header {
+        min-height: 64px;
+        padding: 0 18px;
+      }
+
+      .share-content {
+        min-height: 370px;
+        margin: 0 14px 14px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      body::before {
-        animation: none;
-      }
-
-      *, *::before, *::after {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
       }
@@ -273,30 +507,174 @@
 </head>
 <body>
   <main class="bio-card">
-    <img class="avatar" src="avatar.jpg" alt="Ảnh đại diện của bạn">
-    <h1>Đào Quang Lâm</h1>
-    <p class="bio">Xin chào! Đây là nơi kết nối với mình ✨</p>
+    <img class="cover" src="avatar/linengang.jpg" alt="" aria-hidden="true">
+    <div class="profile-details">
+      <img class="avatar" src="avatar/avatar.jpg" alt="Ảnh đại diện của Lâm">
+      <h1>Đào Quang Lâm</h1>
 
-    <nav class="links" aria-label="Các trang mạng xã hội">
-      <a class="social-link" href="https://www.facebook.com/aoquanglam.593714?rdid=fqmXAGdj7PPuiImQ&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1PyVKytfM4%2F#" target="_blank" rel="noopener noreferrer">
-        <span class="icon facebook" aria-hidden="true">f</span>
-        <span>Facebook</span>
-        <span class="arrow" aria-hidden="true">↗</span>
+      <div class="social-icons" aria-label="Mạng xã hội">
+        <a href="https://www.tiktok.com/@lam.inyourmind?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+          <img src="icon/tiktok.png" alt="">
+        </a>
+        <a href="https://www.facebook.com/share/1KF1i7EugN/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <img src="icon/facebook.png" alt="">
+        </a>
+        <a href="https://zalo.me/0879105860" target="_blank" rel="noopener noreferrer" aria-label="Zalo">
+          <img src="icon/zalo.png" alt="">
+        </a>
+      </div>
+
+      <nav class="tabs" aria-label="Hành động">
+        <button class="tab tab-button" id="open-share" type="button">Chia sẻ</button>
+        <button class="tab tab-button" id="open-support" type="button">Ủng hộ</button>
+      </nav>
+    </div>
+
+    <section class="links" id="links" aria-labelledby="links-title">
+      <h2 id="links-title">Tài khoản đã được xác minh</h2>
+
+      <a class="social-link" href="https://www.tiktok.com/@lam.inyourmind?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer">
+        <img class="icon" src="icon/tiktok.png" alt="">
+        <span><strong>TikTok &amp;</strong><span class="handle">tiktok.com/@lam.inyourmind</span></span>
       </a>
+
+      <a class="social-link" href="https://www.facebook.com/share/1KF1i7EugN/" target="_blank" rel="noopener noreferrer">
+        <img class="icon" src="icon/facebook.png" alt="">
+        <span><strong>Facebook</strong><span class="handle">facebook.com/lam.inyourmind</span></span>
+      </a>
+
       <a class="social-link" href="https://zalo.me/0879105860" target="_blank" rel="noopener noreferrer">
-        <span class="icon zalo" aria-hidden="true">Zalo</span>
-        <span>Zalo</span>
-        <span class="arrow" aria-hidden="true">↗</span>
+        <img class="icon" src="icon/zalo.png" alt="">
+        <span><strong>Zalo</strong><span class="handle">zalo.me/0879105860</span></span>
       </a>
-    </nav>
-
-    <section class="payment" aria-labelledby="payment-title">
-      <h2 id="payment-title">QR ngân hàng</h2>
-      <p class="payment-note">Quét mã để chuyển khoản cho mình 💜</p>
-      <img class="qr-image" src="QR.jpg" alt="Mã QR ngân hàng để chuyển khoản">
     </section>
 
-    <footer>Rất vui vì bạn ghé qua 💜</footer>
   </main>
+
+  <div class="share-modal" id="share-modal" hidden>
+    <section class="share-dialog" role="dialog" aria-modal="true" aria-labelledby="share-title">
+      <header class="share-header">
+        <h2 id="share-title">Chia sẻ hồ sơ</h2>
+        <button class="share-close" id="close-share" type="button" aria-label="Đóng cửa sổ">×</button>
+      </header>
+      <div class="share-content">
+        <div class="qr-card">
+          <div class="qr-placeholder" id="qr-placeholder">
+            <span>Thêm ảnh QR vào đây</span>
+            <code>share-qr.png</code>
+          </div>
+          <img class="qr-preview" id="qr-preview" src="icon/share-qr.png" alt="Mã QR chia sẻ hồ sơ" hidden>
+          <a class="qr-download" id="qr-download" href="icon/share-qr.png" download="ma-qr-ho-so.png" aria-disabled="true">Tải xuống mã QR</a>
+        </div>
+        <button class="copy-link-button" id="copy-link" type="button">Sao chép liên kết</button>
+        <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+  </div>
+
+  <div class="share-modal" id="support-modal" hidden>
+    <section class="share-dialog support-dialog" role="dialog" aria-modal="true" aria-labelledby="support-modal-title">
+      <header class="share-header">
+        <h2 id="support-modal-title">Ủng hộ mình</h2>
+        <button class="share-close" id="close-support" type="button" aria-label="Đóng cửa sổ">×</button>
+      </header>
+      <div class="share-content">
+        <img class="support-qr" src="avatar/QR.jpg" alt="Mã QR để ủng hộ">
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const shareModal = document.getElementById("share-modal");
+    const openShareButton = document.getElementById("open-share");
+    const closeShareButton = document.getElementById("close-share");
+    const supportModal = document.getElementById("support-modal");
+    const openSupportButton = document.getElementById("open-support");
+    const closeSupportButton = document.getElementById("close-support");
+    const qrPreview = document.getElementById("qr-preview");
+    const qrPlaceholder = document.getElementById("qr-placeholder");
+    const qrDownload = document.getElementById("qr-download");
+    const copyLinkButton = document.getElementById("copy-link");
+    const copyStatus = document.getElementById("copy-status");
+    const shareUrl = "https://zomsimp.github.io/Webcode/";
+
+    qrPreview.addEventListener("load", () => {
+      qrPreview.hidden = false;
+      qrPlaceholder.hidden = true;
+      qrDownload.removeAttribute("aria-disabled");
+    });
+
+    copyLinkButton.addEventListener("click", async () => {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(shareUrl);
+        } else {
+          const temporaryInput = document.createElement("textarea");
+          temporaryInput.value = shareUrl;
+          temporaryInput.setAttribute("readonly", "");
+          temporaryInput.style.position = "fixed";
+          temporaryInput.style.opacity = "0";
+          document.body.appendChild(temporaryInput);
+          temporaryInput.select();
+          const copied = document.execCommand("copy");
+          temporaryInput.remove();
+
+          if (!copied) {
+            throw new Error("Clipboard copy command was rejected.");
+          }
+        }
+
+        copyStatus.textContent = "Đã sao chép liên kết!";
+      } catch (error) {
+        copyStatus.textContent = "Không sao chép được. Hãy thử lại.";
+        console.error("Could not copy the profile link.", error);
+      }
+    });
+
+    openShareButton.addEventListener("click", () => {
+      shareModal.hidden = false;
+      document.body.classList.add("share-open");
+      closeShareButton.focus();
+    });
+
+    const closeShare = () => {
+      shareModal.hidden = true;
+      document.body.classList.remove("share-open");
+      openShareButton.focus();
+    };
+
+    closeShareButton.addEventListener("click", closeShare);
+    openSupportButton.addEventListener("click", () => {
+      supportModal.hidden = false;
+      document.body.classList.add("share-open");
+      closeSupportButton.focus();
+    });
+
+    const closeSupport = () => {
+      supportModal.hidden = true;
+      document.body.classList.remove("share-open");
+      openSupportButton.focus();
+    };
+
+    closeSupportButton.addEventListener("click", closeSupport);
+    shareModal.addEventListener("click", (event) => {
+      if (event.target === shareModal) {
+        closeShare();
+      }
+    });
+    supportModal.addEventListener("click", (event) => {
+      if (event.target === supportModal) {
+        closeSupport();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !shareModal.hidden) {
+        closeShare();
+      } else if (event.key === "Escape" && !supportModal.hidden) {
+        closeSupport();
+      }
+    });
+  </script>
 </body>
 </html>
